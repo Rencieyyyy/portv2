@@ -108,7 +108,7 @@
 
 @media(max-width:700px){
   .projects-hero{max-width:100%;}
-  .all-projects-list{max-width:100%;}
+  .all-projects-list{max-width:100%;padding:0;}
   .proj-row{
     flex-wrap:wrap;
     gap:8px;
