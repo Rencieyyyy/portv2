@@ -42,7 +42,7 @@
     group.className = 'theme-toggle-group';
     group.id = 'themeToggleGroup';
     group.innerHTML =
-      '<button type="button" data-mode="system" aria-label="Match system theme">\uD83D\uDDA5</button>' +
+      '<button type="button" data-mode="system" aria-label="Match system theme" aria-hidden="true" tabindex="-1" style="display:none">\uD83D\uDDA5</button>' +
       '<button type="button" data-mode="light" aria-label="Light mode">\u2600</button>' +
       '<button type="button" data-mode="dark" aria-label="Dark mode">\u263E</button>';
     oldButton.replaceWith(group);
