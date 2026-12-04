@@ -3,6 +3,7 @@ const askBtn = document.querySelector('.ask-btn');
 document.addEventListener('keydown', (e)=>{
   if(e.altKey && e.key.toLowerCase()==='k'){
     e.preventDefault();
+    if (!askBtn) return;
     askBtn.focus();
     askBtn.style.borderColor = '#111';
     setTimeout(()=> askBtn.style.borderColor = '', 600);
@@ -11,7 +12,7 @@ document.addEventListener('keydown', (e)=>{
 
 // gentle live "people viewing now" fluctuation
 const viewerEl = document.getElementById('viewerCount');
-setInterval(()=>{
+if (viewerEl) setInterval(()=>{
   let n = parseInt(viewerEl.textContent,10);
   n += (Math.random() > 0.5 ? 1 : -1);
   n = Math.max(40, Math.min(99, n));
@@ -21,7 +22,7 @@ setInterval(()=>{
 // generate a simple decorative contribution-style grid
 const grid = document.getElementById('ghGrid');
 const levels = ['l1','l2','l3','l4'];
-for(let i=0;i<52*7;i++){
+if (grid) for(let i=0;i<52*7;i++){
   const s = document.createElement('span');
   if(Math.random() > 0.45){
     s.className = levels[Math.floor(Math.random()*levels.length)];
@@ -180,11 +181,28 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  nextBtn.addEventListener("click", () => {
+  if (nextBtn) nextBtn.addEventListener("click", () => {
     offset = (offset + 1) % total;
     render();
   });
-  prevBtn.addEventListener("click", () => {
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var githubGrid = document.getElementById("ghGrid");
+    if (!githubGrid || githubGrid.children.length > 0) return;
+
+    var fragments = document.createDocumentFragment();
+    for (var i = 0; i < 52 * 7; i++) {
+      var dot = document.createElement("span");
+      var activity = Math.random();
+      if (activity > 0.82) dot.className = "l4";
+      else if (activity > 0.68) dot.className = "l3";
+      else if (activity > 0.5) dot.className = "l2";
+      else if (activity > 0.38) dot.className = "l1";
+      fragments.appendChild(dot);
+    }
+    githubGrid.appendChild(fragments);
+  });
+  if (prevBtn) prevBtn.addEventListener("click", () => {
     offset = (offset - 1 + total) % total;
     render();
   });

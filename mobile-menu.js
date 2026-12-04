@@ -45,6 +45,7 @@
 
   function syncActiveNavLink() {
     var current = window.location.pathname.replace(/\/$/, '') + (window.location.hash || '');
+    if (!window.location.hash && /(?:^|\/)index\.html$/.test(current)) current += '#about';
     menu.querySelectorAll('nav a').forEach(function (link) {
       var linkUrl = link.pathname.replace(/\/$/, '') + (link.hash || '');
       link.classList.toggle('active', linkUrl === current);
