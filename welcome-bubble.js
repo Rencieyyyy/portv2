@@ -172,6 +172,49 @@
     setTimeout(function () { if (!document.querySelector('.sound-toggle')) mountFallback(); }, 1500);
   });
 
+  /* ---------- Mobile menu: stop the sound/theme pill from sitting on top of "Certifications" ---------- */
+  function burgerShown() {
+    var b = document.getElementById('burgerBtn');
+    return b ? getComputedStyle(b).display !== 'none' : window.innerWidth <= 900;
+  }
+  function decollide() {
+    var pill = document.querySelector('.theme-pill');
+    if (!pill) return;
+    var footer = pill.closest('.sidebar-footer') || pill.parentNode;
+    var n;
+    // reset what we did before, then re-measure
+    pill.style.removeProperty('margin-top');
+    if (!burgerShown()) return;                       // desktop layout is fine, leave it alone
+    // force the pill (and its wrappers up to the footer) back into normal flow
+    for (n = pill; n && n !== footer.parentNode; n = n.parentNode) {
+      ['position:static', 'transform:none', 'top:auto', 'bottom:auto', 'left:auto', 'right:auto'].forEach(function (d) {
+        var p = d.split(':');
+        n.style.setProperty(p[0], p[1], 'important');
+      });
+    }
+    // if it still touches the last nav link, push it down
+    var links = document.querySelectorAll('.sidebar .nav-secondary a, .sidebar-nav-group a');
+    var last = links[links.length - 1];
+    if (!last) return;
+    var lr = last.getBoundingClientRect(), pr = pill.getBoundingClientRect();
+    if (!lr.height || !pr.height) return;             // menu closed
+    var gap = 28;
+    if (pr.top < lr.bottom + gap) {
+      pill.style.setProperty('margin-top', Math.ceil(lr.bottom + gap - pr.top) + 'px', 'important');
+    }
+  }
+  function scheduleDecollide() { [0, 80, 400].forEach(function (t) { setTimeout(decollide, t); }); }
+
+  var burgerEl = document.getElementById('burgerBtn');
+  if (burgerEl) burgerEl.addEventListener('click', scheduleDecollide);
+  window.addEventListener('resize', scheduleDecollide);
+  window.addEventListener('load', scheduleDecollide);
+  var menuEl = document.getElementById('sidebarMenu');
+  if (menuEl && window.MutationObserver) {
+    new MutationObserver(scheduleDecollide).observe(menuEl, { attributes: true, attributeFilter: ['class', 'style', 'aria-hidden'] });
+  }
+  scheduleDecollide();
+
   /* ---------- Guided cursor tour (home page only) ---------- */
   if (!anchor) return;
 
