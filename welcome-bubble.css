@@ -116,3 +116,6 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
   border-radius: 8px;
   transition: background .25s, box-shadow .25s;
 }
+
+/* Tour is hidden when the burger menu is showing (mobile / small screens) */
+.tour.tour-off { display: none !important; }

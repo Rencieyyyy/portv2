@@ -178,6 +178,28 @@
   var hintEl = tour.querySelector('.tour-hint');
   var skipBtn = tour.querySelector('.tour-skip');
 
+  // Mobile / small screens = the burger menu is showing. The tour is hidden there.
+  var off = false;
+  function isMobile() {
+    var b = document.getElementById('burgerBtn');
+    if (b) return getComputedStyle(b).display !== 'none';
+    return window.innerWidth <= 900;
+  }
+  function syncMode() {
+    var m = isMobile();
+    if (m && !off) {
+      off = true; clearTimers(); highlight(null); running = false;
+      tour.classList.add('tour-off');
+      anchor.style.display = 'none';
+    } else if (!m && off) {
+      off = false;
+      tour.classList.remove('tour-off');
+      anchor.style.display = '';
+      place(steps[0]);
+      later(start, 300);
+    }
+  }
+
   function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
@@ -276,6 +298,7 @@
     if (raf) return;
     raf = requestAnimationFrame(function () {
       raf = null;
+      if (off) return;
       tour.classList.add('nomove');
       var t = place(steps[idx]);
       highlight(t && t.el);
@@ -283,9 +306,11 @@
   }
   window.addEventListener('scroll', reposition, { passive: true });
   window.addEventListener('resize', reposition);
+  window.addEventListener('resize', syncMode);
 
+  syncMode();
   place(steps[0]);
-  var begin = function () { later(start, 700); };
+  var begin = function () { if (!off) later(start, 700); };
   if (document.readyState === 'complete') begin();
   else window.addEventListener('load', begin);
 })();

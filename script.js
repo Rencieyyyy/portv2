@@ -19,17 +19,6 @@ if (viewerEl) setInterval(()=>{
   viewerEl.textContent = n;
 }, 4000);
 
-// generate a simple decorative contribution-style grid
-const grid = document.getElementById('ghGrid');
-const levels = ['l1','l2','l3','l4'];
-if (grid) for(let i=0;i<52*7;i++){
-  const s = document.createElement('span');
-  if(Math.random() > 0.45){
-    s.className = levels[Math.floor(Math.random()*levels.length)];
-  }
-  grid.appendChild(s);
-}
-
 // halftone-dot placeholder rendering inside the avatar box,
 // mimicking the dithered photo treatment from the reference design.
 // Once a real photo is dropped in (data-src on .avatar), this renders it as dots.
@@ -106,60 +95,6 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 
-// github-contrib.js
-// Fills #ghGrid with a GitHub-style contribution dot matrix
-// (52 weeks x 7 days). Dot SIZE + shade both scale with activity level.
-// Safe to include alongside your existing script.js — it only runs
-// if #ghGrid is empty, so it won't double up if you already populate it.
-
-(function () {
-  var grid = document.getElementById('ghGrid');
-  if (!grid || grid.children.length > 0) return;
-
-  var WEEKS = 52;
-  var DAYS = 7;
-  var total = 0;
-
-  var LEVELS = [
-    { level: 0, weight: 45, min: 0,  max: 0  },
-    { level: 1, weight: 25, min: 1,  max: 2  },
-    { level: 2, weight: 15, min: 3,  max: 5  },
-    { level: 3, weight: 10, min: 6,  max: 9  },
-    { level: 4, weight: 5,  min: 10, max: 15 }
-  ];
-  var weightSum = LEVELS.reduce(function (s, l) { return s + l.weight; }, 0);
-
-  function pickLevel() {
-    var r = Math.random() * weightSum;
-    for (var i = 0; i < LEVELS.length; i++) {
-      if (r < LEVELS[i].weight) return LEVELS[i];
-      r -= LEVELS[i].weight;
-    }
-    return LEVELS[0];
-  }
-
-  var frag = document.createDocumentFragment();
-
-  for (var i = 0; i < WEEKS * DAYS; i++) {
-    var picked = pickLevel();
-    var count = picked.level === 0
-      ? 0
-      : Math.floor(picked.min + Math.random() * (picked.max - picked.min + 1));
-    total += count;
-
-    var dot = document.createElement('span');
-    if (picked.level > 0) dot.classList.add('l' + picked.level);
-    dot.title = count + (count === 1 ? ' contribution' : ' contributions');
-    frag.appendChild(dot);
-  }
-
-  grid.appendChild(frag);
-
-  var countEl = document.querySelector('.contrib-count');
-  if (countEl) {
-    countEl.textContent = total.toLocaleString() + ' contributions in the last year';
-  }
-})();
 document.addEventListener("DOMContentLoaded", function () {
   const fan = document.getElementById("stackFan");
   if (!fan) return;
@@ -186,22 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
     render();
   });
 
-  document.addEventListener("DOMContentLoaded", function () {
-    var githubGrid = document.getElementById("ghGrid");
-    if (!githubGrid || githubGrid.children.length > 0) return;
-
-    var fragments = document.createDocumentFragment();
-    for (var i = 0; i < 52 * 7; i++) {
-      var dot = document.createElement("span");
-      var activity = Math.random();
-      if (activity > 0.82) dot.className = "l4";
-      else if (activity > 0.68) dot.className = "l3";
-      else if (activity > 0.5) dot.className = "l2";
-      else if (activity > 0.38) dot.className = "l1";
-      fragments.appendChild(dot);
-    }
-    githubGrid.appendChild(fragments);
-  });
   if (prevBtn) prevBtn.addEventListener("click", () => {
     offset = (offset - 1 + total) % total;
     render();
