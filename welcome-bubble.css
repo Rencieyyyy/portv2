@@ -45,6 +45,7 @@
 }
 .tour.at-hero .tour-bubble { left: 14px; bottom: 12px; }
 .tour.at-side .tour-bubble { left: 20px; top: 14px; }
+.tour.at-sideleft .tour-bubble { right: 14px; top: 16px; }
 
 .tour-name { display: block; font-size: 11px; color: #777; margin-bottom: 2px; }
 .tour-text {
@@ -84,11 +85,6 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
 
 @keyframes tourClick { 50% { transform: scale(.8) translate(1px, 1px); } }
 
-@media (max-width: 820px) {
-  #welcomeBubble { display: none; }
-  .tour { display: none !important; }
-}
-
 @media (max-width: 640px) {
   #welcomeBubble { height: 80px; }
   .tour-bubble { width: 225px; font-size: 12.5px; }
@@ -112,3 +108,11 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
 /* End of tour: cursor fades out */
 .tour-cursor { transition: opacity .6s ease; }
 .tour.out .tour-cursor { opacity: 0; }
+
+/* Highlight on the social links row while the cursor points at it */
+.links.tour-hl {
+  background: rgba(128,128,128,.18);
+  box-shadow: 0 0 0 6px rgba(128,128,128,.18);
+  border-radius: 8px;
+  transition: background .25s, box-shadow .25s;
+}

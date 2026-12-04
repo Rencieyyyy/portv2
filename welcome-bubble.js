@@ -142,7 +142,7 @@
   });
 
   /* ---------- Guided cursor tour (home page only) ---------- */
-  if (!anchor || window.matchMedia('(max-width: 820px)').matches) return;
+  if (!anchor) return;
 
   var steps = [
     { hero: true, text: 'Hi! Welcome to my website 👋', dur: 2500, vanish: true },
@@ -154,6 +154,7 @@
     { sel: 'a[href="index.html#experience"]', text: 'The roles I’ve held and the teams I’ve built for.' },
     { sel: 'a[href="index.html#recommendations"]', text: 'What clients and teammates say about working with me.' },
     { sel: 'a[href="certification.html"]', text: 'My courses and credentials. Tap View to open any certificate.' },
+    { abs: '.hero .links', text: 'Here are my social links: GitHub, LinkedIn, Instagram and email. Come say hi!' },
     { hero: true, text: 'Thank you for visiting, enjoy! ✨', last: true, dur: 3500, vanish: true }
   ];
 
@@ -181,27 +182,33 @@
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
   function targetFor(step) {
-    if (!step.hero) {
-      var el = document.querySelector('.sidebar ' + step.sel);
-      if (el) {
-        var r = el.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) return { el: el, rect: r };
-      }
+    if (step.hero) return null;
+    var el, pt;
+    if (step.abs) {                                   // an element in the page (social links row)
+      el = document.querySelector(step.abs);
+      pt = el && el.querySelector('a');
+    } else {                                          // a sidebar link
+      el = pt = document.querySelector('.sidebar ' + step.sel);
     }
-    return null;
+    if (!el || !pt) return null;
+    var r = pt.getBoundingClientRect();
+    var visible = r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= window.innerHeight;
+    return visible ? { el: el, rect: r, abs: !!step.abs } : null; // else stay at the hero (e.g. mobile)
   }
 
   function place(step) {
-    var t = targetFor(step), x, y;
+    var t = targetFor(step), x, y, mode;
     if (t) {
-      x = t.rect.left + Math.min(t.rect.width * 0.55, 120);
+      x = t.abs ? t.rect.left + 22 : t.rect.left + Math.min(t.rect.width * 0.55, 120);
       y = t.rect.top + t.rect.height / 2;
-      tour.classList.remove('at-hero'); tour.classList.add('at-side');
+      mode = (x + 20 + 250 > window.innerWidth - 8) ? 'at-sideleft' : 'at-side';
     } else {
       var a = anchor.getBoundingClientRect();
       x = a.left + 4; y = a.bottom;
-      tour.classList.remove('at-side'); tour.classList.add('at-hero');
+      mode = 'at-hero';
     }
+    tour.classList.remove('at-hero', 'at-side', 'at-sideleft');
+    tour.classList.add(mode);
     tour.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
     return t;
   }
@@ -274,20 +281,8 @@
       highlight(t && t.el);
     });
   }
-  function handleResize() {
-    if (window.innerWidth <= 820) {
-      clearTimers();
-      running = false;
-      highlight(null);
-      tour.remove();
-      window.removeEventListener('scroll', reposition);
-      window.removeEventListener('resize', handleResize);
-      return;
-    }
-    reposition();
-  }
   window.addEventListener('scroll', reposition, { passive: true });
-  window.addEventListener('resize', handleResize);
+  window.addEventListener('resize', reposition);
 
   place(steps[0]);
   var begin = function () { later(start, 700); };
