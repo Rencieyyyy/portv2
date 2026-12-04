@@ -125,6 +125,7 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
 .theme-pill > button, .theme-pill > [role] { margin: 0 !important; flex: 0 0 auto; }
 .theme-pill > [data-sys-hidden] { display: none !important; }
 .theme-pill .sound-toggle { display: inline-flex; align-items: center; justify-content: center; }
+.theme-toggle-group > button[data-mode="system"] { display: none !important; }
 
 /* Mobile menu fix: keep the pill in normal flow so it never sits on top of "Certifications" */
 .sidebar-footer .theme-pill {
@@ -135,7 +136,8 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
   width: fit-content;
 }
 @media (max-width: 900px) {
-  .sidebar-footer { position: static !important; padding-top: 24px !important; margin-top: 0 !important; clear: both; }
+  .sidebar-footer { position: static !important; padding-top: 24px !important; margin-top: auto !important; clear: both; }
   .sidebar-footer .theme-pill { margin: 0 0 22px 0 !important; }
+  .sidebar-menu .sidebar-nav-group { flex: 0 0 auto; }
   .sidebar-menu .nav-secondary { margin-bottom: 20px; }
 }
