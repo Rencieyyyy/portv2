@@ -23,6 +23,8 @@
 <link rel="icon" type="image/png" href="bnw2.jpg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="bio-chips.css">
+<link rel="stylesheet" href="welcome-bubble.css">
 <link rel="stylesheet" href="mobile-menu.css">
 </head>
 <body>
@@ -74,9 +76,30 @@
         <img src="bnw2.jpg" alt="Rencee Formanes" class="halftone">
       </div>
       <div class="hero-text">
+        <div id="welcomeBubble"></div>
         <h1>Rencee Formanes</h1>
-        <p>"IT Major in Service Management | UI/UX Designer. Focused on generative AI"</p>
-        <p>Building modern web/mobile apps, and turning rough ideas into things people actually use.</p>
+        <div class="bio">
+          <p>
+            Currently dedicating my time to
+            <span class="chip-ending"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>freelance work</span>.</span>
+          </p>
+
+          <p>
+            "IT Major in Service Management |
+            <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>UI/UX Designer</span>.
+            Focused on
+            <span class="ai-tiles" aria-hidden="true">
+              <span class="ai-tile"><svg viewBox="0 0 24 24"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg></span>
+              <span class="ai-tile"><svg viewBox="0 0 24 24"><path class="line" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></span>
+              <span class="ai-tile"><svg viewBox="0 0 24 24"><path class="line" d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="2.4"/></svg></span>
+            </span><strong>generative AI</strong>"
+          </p>
+
+          <p>
+            Building modern <span class="chip">Web/Mobile apps</span>, Transforming early
+            <span class="chip">concepts into practical</span> user-ready solutions.
+          </p>
+        </div>
         <div class="links">
           <a href="https://github.com/Rencieyyyy" target="_blank">github <span class="arrow">↗</span></a>
           <a href="https://www.linkedin.com/in/rencee-formanes-76209441a/" target="_blank">linkedin <span class="arrow">↗</span></a>
@@ -317,6 +340,7 @@
 <script src="script.js"></script>
 <script src="theme.js"></script>
 <script src="mobile-menu.js"></script>
+<script src="welcome-bubble.js"></script>
 
 <!-- Tawk.to live chat -->
 <script type="text/javascript">
