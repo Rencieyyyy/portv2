@@ -119,3 +119,9 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
 
 /* Tour is hidden when the burger menu is showing (mobile / small screens) */
 .tour.tour-off { display: none !important; }
+
+/* Even spacing between sound / light / dark in the pill; the replaced old icon stays hidden */
+.theme-pill { display: inline-flex !important; align-items: center; gap: 8px; padding-left: 6px; padding-right: 6px; }
+.theme-pill > button, .theme-pill > [role] { margin: 0 !important; flex: 0 0 auto; }
+.theme-pill > [data-sys-hidden] { display: none !important; }
+.theme-pill .sound-toggle { display: inline-flex; align-items: center; justify-content: center; }

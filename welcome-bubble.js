@@ -94,26 +94,56 @@
     return null;
   }
 
+  function hideEl(el) {
+    el.setAttribute('data-sys-hidden', '1');
+    el.style.setProperty('display', 'none', 'important');
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('tabindex', '-1');
+  }
+
   function mountPill() {
     var footer = document.querySelector('.sidebar-footer') || document.querySelector('.sidebar');
-    if (!footer || footer.querySelector('.sound-toggle')) return !!footer;
+    if (!footer) return false;
     var pill = findPill(footer);
     if (!pill) return false;
-    var first = pill.children[0];
-    var btn = first.cloneNode(false);               // same tag + classes, no old listeners or icon
-    btn.className = (first.className || '')
-      .replace(/\b(is-)?(active|selected|checked|current|on)\b/g, '').replace(/\s+/g, ' ').trim() + ' sound-toggle';
-    [].slice.call(btn.attributes).forEach(function (a) {
-      if (/^data-/.test(a.name) || /^aria-(checked|pressed|selected|current)$/.test(a.name) || a.name === 'id' || a.name === 'role') btn.removeAttribute(a.name);
+
+    // remove any fallback sound button that ended up outside the pill
+    [].slice.call(footer.querySelectorAll('.sound-toggle')).forEach(function (b) {
+      if (!pill.contains(b)) b.parentNode.removeChild(b);
     });
-    pill.replaceChild(btn, first);
-    wireSound(btn);
+
+    var mine = pill.querySelector('.sound-toggle');
+    var kids = [].slice.call(pill.children).filter(function (c) { return !c.classList.contains('sound-toggle'); });
+    var sys = kids[0];                                   // the original left icon: never show it
+
+    if (!mine && sys) {
+      var btn = sys.cloneNode(false);
+      btn.className = (sys.className || '')
+        .replace(/\b(is-)?(active|selected|checked|current|on)\b/g, '').replace(/\s+/g, ' ').trim() + ' sound-toggle';
+      [].slice.call(btn.attributes).forEach(function (a) {
+        if (/^data-/.test(a.name) || /^aria-(checked|pressed|selected|current|hidden)$/.test(a.name) ||
+            a.name === 'id' || a.name === 'role' || a.name === 'style' || a.name === 'tabindex') btn.removeAttribute(a.name);
+      });
+      pill.insertBefore(btn, pill.firstChild);
+      wireSound(btn);
+      mine = btn;
+    }
+    if (sys && !sys.hasAttribute('data-sys-hidden')) hideEl(sys);   // hide the replaced icon
+
+    // spacing: even gap between sound / light / dark, same button size
+    pill.classList.add('theme-pill');
+    var ref = kids.filter(function (c) { return c !== sys; })[0];
+    if (ref && mine) {
+      var w = ref.offsetWidth, h = ref.offsetHeight;
+      if (w) mine.style.minWidth = w + 'px';
+      if (h) mine.style.minHeight = h + 'px';
+    }
     return true;
   }
 
   function mountFallback() {                         // only if no 3-option pill exists
     var footer = document.querySelector('.sidebar-footer');
-    if (!footer || footer.querySelector('.sound-toggle')) return;
+    if (!footer || footer.querySelector('.sound-toggle') || findPill(footer)) return;
     var b = document.createElement('button');
     b.className = 'theme-toggle sound-toggle';
     var themeBtn = document.getElementById('themeToggle');
@@ -129,7 +159,7 @@
   mountPill();
   var footerEl = document.querySelector('.sidebar-footer');
   if (footerEl && window.MutationObserver) {
-    // If the theme script re-renders the pill, put the sound button back
+    // If the theme script re-renders the pill, put the sound button back and hide the old icon again
     var mo = new MutationObserver(function () {
       mo.disconnect();
       mountPill();
@@ -138,7 +168,8 @@
     mo.observe(footerEl, { childList: true, subtree: true });
   }
   window.addEventListener('load', function () {
-    setTimeout(function () { if (!document.querySelector('.sound-toggle')) mountFallback(); }, 400);
+    mountPill();
+    setTimeout(function () { if (!document.querySelector('.sound-toggle')) mountFallback(); }, 1500);
   });
 
   /* ---------- Guided cursor tour (home page only) ---------- */
