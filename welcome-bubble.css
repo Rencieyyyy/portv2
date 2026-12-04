@@ -125,3 +125,17 @@ html:not(.dark-theme) .tour-skip { color: #aaa; }
 .theme-pill > button, .theme-pill > [role] { margin: 0 !important; flex: 0 0 auto; }
 .theme-pill > [data-sys-hidden] { display: none !important; }
 .theme-pill .sound-toggle { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Mobile menu fix: keep the pill in normal flow so it never sits on top of "Certifications" */
+.sidebar-footer .theme-pill {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  float: none !important;
+  width: fit-content;
+}
+@media (max-width: 900px) {
+  .sidebar-footer { position: static !important; padding-top: 24px !important; margin-top: 0 !important; clear: both; }
+  .sidebar-footer .theme-pill { margin: 0 0 22px 0 !important; }
+  .sidebar-menu .nav-secondary { margin-bottom: 20px; }
+}
