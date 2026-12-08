@@ -278,12 +278,33 @@ main{
 .stat .label{font-size:11px;color:var(--muted);letter-spacing:.05em;margin-top:4px;}
 
 section{margin-bottom:48px;}
+.section-label{
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:8px;
+  text-transform:none;
+}
 .section-head{
   display:flex;justify-content:space-between;align-items:baseline;
   border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px;
 }
 .section-head .title{color:var(--muted);font-size:12px;letter-spacing:.05em;}
 .section-head .all{font-size:11px;color:var(--muted);}
+
+.sidebar-section-label{
+  color:var(--muted);
+  font-family:var(--mono);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin:0 10px 8px;
+  padding:0 0 8px;
+  border-bottom:1px solid var(--line);
+}
 
 /* About */
 .about-body p{max-width:680px;color:#333;margin:0 0 14px;}

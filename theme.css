@@ -73,6 +73,7 @@ html.dark-theme .hero-text p,
 html.dark-theme .links a,
 html.dark-theme .stat .num,
 html.dark-theme .title,
+html.dark-theme .section-label,
 html.dark-theme .about-body p {
   color: var(--dt-ink) !important;
 }
