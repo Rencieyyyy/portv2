@@ -128,3 +128,66 @@ document.addEventListener("DOMContentLoaded", function () {
 
   render();
 });
+(function () {
+  var cards = document.querySelectorAll('.rec-card');
+  if (!('IntersectionObserver' in window)) {
+    cards.forEach(function (c) { c.classList.add('in-view'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+(function () {
+  var box = document.createElement('div');
+  box.className = 'rec-lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.innerHTML =
+    '<button class="rec-lightbox-close" type="button" aria-label="Close">✕</button>' +
+    '<img alt="">' +
+    '<div class="rec-lightbox-caption"></div>';
+  document.body.appendChild(box);
+
+  var bigImg = box.querySelector('img');
+  var caption = box.querySelector('.rec-lightbox-caption');
+
+  function open(img) {
+    var card = img.closest('.rec-card');
+    var name = card && card.querySelector('.who-name');
+    bigImg.src = img.currentSrc || img.src;
+    bigImg.alt = img.alt || '';
+    caption.textContent = name ? name.textContent : (img.alt || '');
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.rec-media').forEach(function (m) {
+    var img = m.querySelector('img');
+    if (!img) return;
+    m.setAttribute('tabindex', '0');
+    m.setAttribute('role', 'button');
+    m.setAttribute('aria-label', 'View larger photo');
+    m.addEventListener('click', function () { open(img); });
+    m.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+
+  box.addEventListener('click', function (e) {
+    if (e.target !== bigImg) close();   // background or ✕ closes; clicking the photo keeps it open
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') close();
+  });
+})();

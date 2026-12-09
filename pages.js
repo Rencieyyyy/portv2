@@ -7,7 +7,7 @@
    ['consultation.html','Consultation','<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H7a3 3 0 0 0-3 3z"/><path d="M4 18a3 3 0 0 1 3-3h13M8 8h8m-8 4h6"/>','consultation'],
    ['designs.html','Designs','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 15 3-3 2 2 4-5 2 2"/>','designs'],
    ['project.html','Projects','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>'],
-   ['gear.html','Gear','<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>'],
+   ['gear.html','Gear','<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9L16 20.5h-2.8l-.4-1.8a8 8 0 0 1-1.7-.6l-1.5 1-2-2 1-1.5a8 8 0 0 1-.5-1.7L6.3 13v-2.8l1.8-.4a8 8 0 0 1 .7-1.6l-1-1.5 2-2 1.5 1a8 8 0 0 1 1.7-.6l.4-1.8h2.8l.4 1.8a8 8 0 0 1 1.6.7l1.6-1 2 2-1 1.5a8 8 0 0 1 .6 1.7l1.8.4v2.8l-1.8.4a8 8 0 0 1-.8 1.4Z" transform="translate(-2 -1) scale(.92)"/>'],
    ['collab.html','Collaborate','<path d="M7 17 17 7M8 7h9v9"/><circle cx="12" cy="12" r="10"/>']];
   var more=[
    ['index.html#experience','Experience','<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>'],
@@ -16,7 +16,7 @@
   var a=function(l){return '<a href="'+l[0]+'"'+(l[3]===page?' class="active" aria-current="page"':'')+'>'+I(l[2])+' '+l[1]+'</a>'};
   document.getElementById('sidebar-mount').innerHTML=
    '<aside class="sidebar"><div class="sidebar-top"><a href="index.html" class="brand">Devcieyyy++</a><button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="sidebarMenu"><span></span><span></span><span></span></button></div>'+
-   '<div class="sidebar-menu" id="sidebarMenu"><div class="sidebar-nav-group"><nav aria-label="Main navigation">'+main.map(a).join('')+'</nav><div class="divider"></div><nav class="nav-secondary" aria-label="More navigation">'+more.map(a).join('')+'</nav></div>'+
+   '<div class="sidebar-menu" id="sidebarMenu"><div class="sidebar-nav-group"><nav aria-label="Main navigation"><div class="sidebar-section-label">Overview</div>'+main.map(a).join('')+'</nav><div class="divider"></div><nav class="nav-secondary" aria-label="More navigation"><div class="sidebar-section-label">Credentials</div>'+more.map(a).join('')+'</nav></div>'+
    '<div class="sidebar-footer"><div class="divider"></div><button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button><div class="label">For work, collabs &amp; everything else, reach me at</div><a href="mailto:renceeformanes823@gmail.com" class="email">renceeformanes823@gmail.com</a></div></div></aside>';
 
   // scroll reveal
