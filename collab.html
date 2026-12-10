@@ -80,7 +80,9 @@
     </p>
 
     <div class="world-panel reveal d3">
-      <div class="world-dots"></div>
+      <div class="globe-wrap">
+        <canvas id="dotGlobe" aria-label="Rotating globe made of dots" role="img"></canvas>
+      </div>
       <div class="world-caption">working with clients &amp; teams worldwide</div>
     </div>
 
@@ -137,6 +139,123 @@ s1.src='https://embed.tawk.to/YOUR_PROPERTY_ID/default';
 s1.charset='UTF-8';
 s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<script>
+(function () {
+  var canvas = document.getElementById('dotGlobe');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+
+  var DOTS = 1600;
+  var TILT = 0.38;
+  var SPEED = 0.004;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var pts = [];
+  var golden = Math.PI * (3 - Math.sqrt(5));
+  for (var i = 0; i < DOTS; i++) {
+    var y = 1 - 2 * (i + 0.5) / DOTS;
+    var r = Math.sqrt(1 - y * y);
+    var t = i * golden;
+    pts.push({ x: Math.cos(t) * r, y: y, z: Math.sin(t) * r });
+  }
+
+  var markers = [
+    [14.0, 121.0], [51.5, -0.1], [40.7, -74.0],
+    [-33.9, 151.2], [1.35, 103.8], [37.8, -122.4]
+  ].map(function (m) {
+    var la = m[0] * Math.PI / 180, lo = m[1] * Math.PI / 180;
+    return { x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) };
+  });
+
+  var size = 0, dpr = 1, angle = 0, dragging = false, lastX = 0, running = true, tick = 0;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    size = rect.width;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function rotate(p) {
+    var ca = Math.cos(angle), sa = Math.sin(angle);
+    var x1 = p.x * ca + p.z * sa;
+    var z1 = -p.x * sa + p.z * ca;
+    var ct = Math.cos(TILT), st = Math.sin(TILT);
+    return { x: x1, y: p.y * ct - z1 * st, z: p.y * st + z1 * ct };
+  }
+
+  function draw() {
+    var ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#111';
+    var R = size * 0.42, c = size / 2;
+    ctx.clearRect(0, 0, size, size);
+    ctx.fillStyle = ink;
+
+    for (var i = 0; i < pts.length; i++) {
+      var q = rotate(pts[i]);
+      var depth = (q.z + 1) / 2;
+      ctx.globalAlpha = 0.08 + depth * depth * 0.85;
+      ctx.beginPath();
+      ctx.arc(c + q.x * R, c - q.y * R, 0.5 + depth * 1.1, 0, 6.2832);
+      ctx.fill();
+    }
+
+    var pulse = (tick % 120) / 120;
+    for (var j = 0; j < markers.length; j++) {
+      var m = rotate(markers[j]);
+      if (m.z < 0.05) continue;
+      var mx = c + m.x * R, my = c - m.y * R;
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#3ddc84';
+      ctx.beginPath();
+      ctx.arc(mx, my, 2.6, 0, 6.2832);
+      ctx.fill();
+      ctx.globalAlpha = (1 - pulse) * 0.6 * m.z;
+      ctx.strokeStyle = '#3ddc84';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(mx, my, 3 + pulse * 10, 0, 6.2832);
+      ctx.stroke();
+      ctx.fillStyle = ink;
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() {
+    if (!running) return;
+    if (!dragging && !reduceMotion) angle += SPEED;
+    tick++;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    dragging = true; lastX = e.clientX;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    angle += (e.clientX - lastX) * 0.01;
+    lastX = e.clientX;
+  });
+  ['pointerup', 'pointercancel'].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { dragging = false; });
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var visible = entries[0].isIntersecting;
+      if (visible && !running) { running = true; loop(); }
+      else if (!visible) { running = false; }
+    }).observe(canvas);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  loop();
 })();
 </script>
 </body>
